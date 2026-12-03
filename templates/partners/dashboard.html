@@ -1,39 +1,82 @@
 {% extends "base.html" %}
+{% load humanize %}
 
 {% block content %}
     <div>
-        <h1 class="text-3xl font-semibold tracking-tight">Overview</h1>
-        <p class="mt-1 text-neutral-500">Every partner should contribute an equal share of the firm's spending.</p>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+                <h1 class="text-3xl font-semibold tracking-tight">Overview</h1>
+                <p class="mt-1 text-neutral-500">Every partner should contribute an equal share of the firm's spending.</p>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="{% url 'list-investments' %}" class="flex items-center gap-2 bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+                    Investments
+                </a>
+                <a href="{% url 'list-expenses' %}" class="flex items-center gap-2 border border-neutral-200 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+                    Expenses
+                </a>
+            </div>
+        </div>
 
         <!-- Summary cards -->
-        <section class="mt-8 grid gap-4 md:grid-cols-3">
+        <section class="mt-6 grid gap-4 md:grid-cols-3">
+            <!-- Total Investment: landmark -->
             <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
                 <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18V11"/><path d="M10 18V11"/><path d="M14 18V11"/><path d="M18 18V11"/><path d="M12 2 20 7H4Z"/></svg>
                 </div>
                 <div>
-                    <p class="text-sm text-neutral-500">Total expenses</p>
-                    <p class="text-2xl font-semibold">₹{{ stats.total_amount | floatformat:2 }}</p>
+                    <p class="text-sm text-neutral-500">Total Investment</p>
+                    <p class="text-2xl font-semibold">₹{{ stats.investment | floatformat:2 | intcomma }}</p>
                 </div>
             </div>
 
+            <!-- Total Invested: banknote -->
+            <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
+                <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm text-neutral-500">Total Invested</p>
+                    <p class="text-2xl font-semibold">₹{{ stats.invested | floatformat:2 | intcomma }}</p>
+                </div>
+            </div>
+
+            <!-- Total Remaining: hourglass -->
+            <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
+                <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm text-neutral-500">Total Remaining</p>
+                    <p class="text-2xl font-semibold">₹{{ stats.remaining | floatformat:2 | intcomma }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-6 grid gap-4 md:grid-cols-2">
+            <!-- Total Expense: receipt -->
+            <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
+                <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm text-neutral-500">Total Expense</p>
+                    <p class="text-2xl font-semibold">₹{{ stats.expenses | floatformat:2 | intcomma }}</p>
+                </div>
+            </div>
+
+            <!-- Total Balance: scale -->
             <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
                 <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                 </div>
                 <div>
-                    <p class="text-sm text-neutral-500">Equal share per partner</p>
-                    <p class="text-2xl font-semibold">₹{{ stats.partner_share | floatformat:2 }}</p>
-                </div>
-            </div>
-
-            <div class="flex items-start gap-4 border border-neutral-200 bg-white p-6">
-                <div class="flex h-12 w-12 items-center justify-center text-emerald-700">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
-                </div>
-                <div>
-                    <p class="text-sm text-neutral-500">Expenses recorded</p>
-                    <p class="text-2xl font-semibold">{{ stats.total_objects }}</p>
+                    <p class="text-sm text-neutral-500">Total Balance</p>
+                    <p class="text-2xl font-semibold">₹{{ stats.balance | floatformat:2 | intcomma }}</p>
                 </div>
             </div>
         </section>
@@ -50,15 +93,19 @@
                             <p class="truncate text-sm text-neutral-500">{{ partner.designation }}</p>
                         </div>
                         </div>
-                        <div class="mt-5 grid grid-cols-2 gap-3">
-                        <div class="border border-neutral-200 p-3">
-                            <p class="text-xs text-neutral-500">Invested</p>
-                            <p class="mt-1 text-base font-semibold">₹{{ partner.invested | floatformat:2 }}</p>
-                        </div>
-                        <div class="border border-neutral-200 p-3">
-                            <p class="text-xs text-neutral-500">Should invest</p>
-                            <p class="mt-1 text-base font-semibold">₹{{ partner.balance | floatformat:2 }}</p>
-                        </div>
+                        <div class="mt-5 grid grid-cols-3 gap-3">
+                            <div class="border border-neutral-200 p-3">
+                                <p class="text-xs text-neutral-500">Investment</p>
+                                <p class="mt-1 text-base font-semibold">₹{{ partner.investment_amount | floatformat:2 | intcomma }}</p>
+                            </div>
+                            <div class="border border-neutral-200 p-3">
+                                <p class="text-xs text-neutral-500">Invested</p>
+                                <p class="mt-1 text-base font-semibold">₹{{ partner.invested | floatformat:2 | intcomma }}</p>
+                            </div>
+                            <div class="border border-neutral-200 p-3">
+                                <p class="text-xs text-neutral-500">Remaining</p>
+                                <p class="mt-1 text-base font-semibold">₹{{ partner.remaining | floatformat:2 | intcomma }}</p>
+                            </div>
                         </div>
                     </div>
                 {% endfor %}
@@ -69,86 +116,5 @@
                 <p class="text-sm text-neutral-500">Get started by adding a new partner.</p>
             </div>
         {% endif %}
-
-        <!-- All expenses -->
-        <section class="mt-6 border border-neutral-200 bg-white">
-            <div class="flex items-center justify-between p-6 pb-4">
-                <h2 class="font-semibold">All expenses</h2>
-                <a href="{% url 'add-investment' %}" class="flex items-center gap-2 bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                    Add expense
-                </a>
-            </div>
-
-            <div class="hidden overflow-x-auto md:block">
-                <table class="w-full min-w-[720px] text-left text-sm">
-                    <thead>
-                        <tr class="border-y border-neutral-200 text-neutral-500">
-                        <th class="px-6 py-3 font-medium">Date</th>
-                        <th class="px-6 py-3 font-medium">Description</th>
-                        <th class="px-6 py-3 font-medium">Paid by</th>
-                        <th class="px-6 py-3 text-right font-medium">Amount</th>
-                        <th class="px-6 py-3 text-right font-medium">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-neutral-100">
-                        {% if investments %}
-                            {% for investment in investments %}
-                                <tr>
-                                <td class="whitespace-nowrap px-6 py-4 text-neutral-500">{{ investment.date | date:"d M Y" }}</td>
-                                <td class="px-6 py-4 font-medium">{{ investment.description }}</td>
-                                <td class="px-6 py-4">{{ investment.partner }}</td>
-                                <td class="whitespace-nowrap px-6 py-4 text-right font-medium">₹{{ investment.amount | floatformat:2 }}</td>
-                                <td class="whitespace-nowrap px-6 py-4 text-right">
-                                    <a href="{% url 'edit-investment' investment.id %}" aria-label="Edit expense" class="inline-block p-2 text-neutral-500 hover:text-neutral-900">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                                    </a>
-                                    <a href="{% url 'delete-investment' investment.id %}" aria-label="Delete expense" class="inline-block p-2 text-neutral-500 hover:text-red-600">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                                    </a>
-                                </td>
-                                </tr>
-                            {% endfor %}
-                        {% else %}
-                            <tr>
-                                <td colspan="6" class="px-6 py-4 text-center text-sm text-neutral-500">No expenses found</td>
-                            </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
-            </div>
-            <!-- Mobile: cards -->
-            <div class="space-y-3 px-6 pb-6 md:hidden">
-                {% if investments %}
-                    {% for investment in investments %}
-                        <div class="border border-neutral-200 p-4">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                <p class="truncate font-medium">{{ investment.description }}</p>
-                                <p class="mt-0.5 text-sm text-neutral-500">{{ investment.date | date:"d M Y" }}</p>
-                                </div>
-                                <p class="whitespace-nowrap font-semibold">₹{{ investment.amount | floatformat:2 }}</p>
-                            </div>
-                            <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
-                                <p class="text-sm text-neutral-500">Paid by <span class="text-neutral-900">{{ investment.partner }}</span></p>
-                                <div class="-mr-2 flex">
-                                <a href="{% url 'edit-investment' investment.id %}" aria-label="Edit expense" class="p-2 text-neutral-500 hover:text-neutral-900">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                                </a>
-                                <a href="{% url 'delete-investment' investment.id %}" aria-label="Delete expense" class="p-2 text-neutral-500 hover:text-red-600">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                                </a>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="text-center py-12">
-                        <p class="text-lg font-medium text-neutral-900">No expenses found</p>
-                        <p class="text-sm text-neutral-500">Get started by adding a new expense.</p>
-                    </div>
-                {% endif %}
-            </div>
-        </section>
     </div>
 {% endblock content %}

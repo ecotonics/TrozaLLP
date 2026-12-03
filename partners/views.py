@@ -2,11 +2,11 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
-from django.db.models import Sum
+from django.db.models import Sum, F
 from decimal import Decimal
 from django.db.models.functions import Coalesce, Greatest
 
-from investment.models import Investment
+from investment.models import Investment, Expense
 from partners.models import Partner
 
 # --------------------------------------------------
@@ -36,25 +36,30 @@ def login_view(request):
 def dashboard(request):
     investments = Investment.objects.select_related('partner').order_by('-date')
     partner_objects = Partner.objects.all()
-    total_amount = investments.aggregate(total=Coalesce(Sum('amount'), Decimal('0')))['total']
-    partner_share = total_amount / partner_objects.count()
 
-    partners = list(
-        partner_objects.annotate(
-            invested=Coalesce(Sum('investment__amount'), Decimal('0')),
-            balance=partner_share - Coalesce(Sum('investment__amount'), Decimal('0'))
-        )
+    partners = partner_objects.annotate(
+        invested=Coalesce(Sum('investment__amount'), Decimal('0'))
+    ).annotate(
+        remaining=F('investment_amount') - F('invested')
     )
 
+    investment = partner_objects.aggregate(total=Coalesce(Sum('investment_amount'), Decimal('0')))['total']
+    invested = investments.aggregate(total=Coalesce(Sum('amount'), Decimal('0')))['total']
+    remaining = investment - invested
+
+    expenses = Expense.objects.aggregate(total=Coalesce(Sum('amount'), Decimal('0')))['total']
+    balance = invested - expenses
+
     stats = {
-        'total_objects': investments.count(),
-        'total_amount': total_amount,
-        'partner_share': partner_share,
+        'investment': investment,
+        'invested': invested,
+        'remaining': remaining,
+        'expenses': expenses,
+        'balance': balance,
     }
 
     context = {
         'stats': stats,
         'partners': partners,
-        'investments': investments,
     }
     return render(request, 'partners/dashboard.html', context)
