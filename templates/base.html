@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Troza LLP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#faf9f7] text-neutral-900 antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-neutral-200">
+        <div class="mx-auto flex items-center justify-between px-6 py-4">
+            <span class="font-bold text-xl">Troza LLP</span>
+
+            <div class="flex items-center gap-2">
+                <button aria-label="Log out" class="p-2 text-neutral-600 hover:bg-neutral-100">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto px-6 py-10">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+</body>
+</html>
