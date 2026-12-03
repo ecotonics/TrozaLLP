@@ -14,14 +14,55 @@
             <span class="font-bold text-xl">Troza LLP</span>
 
             <div class="flex items-center gap-2">
-                <button aria-label="Log out" class="p-2 text-neutral-600 hover:bg-neutral-100">
+                <a href="{% url 'logout' %}" aria-label="Log out" class="p-2 text-neutral-600 hover:bg-neutral-100">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
-                </button>
+                </a>
             </div>
         </div>
     </header>
 
     <main class="mx-auto px-6 py-6">
+        {% if messages %}
+            <div class="mb-6 space-y-3">
+                {% for message in messages %}
+                    <div class="flex items-start gap-3 border p-4
+                        {% if message.tags == 'success' %}
+                            border-emerald-200 bg-emerald-50 text-emerald-800
+                        {% elif message.tags == 'error' %}
+                            border-red-200 bg-red-50 text-red-800
+                        {% elif message.tags == 'warning' %}
+                            border-amber-200 bg-amber-50 text-amber-800
+                        {% else %}
+                            border-blue-200 bg-blue-50 text-blue-800
+                        {% endif %}">
+
+                        {% if message.tags == 'success' %}
+                            <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                        {% elif message.tags == 'error' %}
+                            <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v4m0 4h.01"/>
+                            </svg>
+                        {% elif message.tags == 'warning' %}
+                            <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3l-7.8-14.1a2 2 0 0 0-3.4 0Z"/>
+                                <path d="M12 9v4m0 4h.01"/>
+                            </svg>
+                        {% else %}
+                            <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 16v-4m0-4h.01"/>
+                            </svg>
+                        {% endif %}
+
+                        <p class="text-sm font-medium">{{ message }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}
 
         {% endblock %}

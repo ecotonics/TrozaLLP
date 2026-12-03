@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.db.models import Sum, F
 from decimal import Decimal
@@ -28,6 +28,14 @@ def login_view(request):
         messages.error(request, 'Invalid username or password.')
 
     return render(request, 'auth/login.html')
+
+# --------------------------------------------------
+# LOGOUT
+# --------------------------------------------------
+@login_required
+def logout_view(request):
+    logout(request)
+    return redirect('login')
 
 # --------------------------------------------------
 # DASHBOARD
